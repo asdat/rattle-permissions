@@ -1,0 +1,40 @@
+source_contracts UNSAT
+missing_return_or_overflow UNSAT
+status UNSAT
+exact_delegation UNSAT
+exact_access UNSAT
+child_binding UNSAT
+identity UNSAT
+scope UNSAT
+revocation UNSAT
+expiry UNSAT
+rights UNSAT
+single_action UNSAT
+depth UNSAT
+leaf_access UNSAT
+erasure UNSAT
+absorbing_denial UNSAT
+ancestor_step UNSAT
+ancestor_access UNSAT
+ranges UNSAT
+source_equals_mir UNSAT
+ancestor_base UNSAT
+team replay passed
+limits replay passed
+Detected identity actor != holder
+Detected scope target != scope
+Detected revocation live != 1
+Detected expiry now >= expiry
+Detected expiry until <= expiry
+Detected expiry now < until
+Detected rights r > rd
+Detected rights w > wr
+Detected single_action && r != w
+Detected exact_delegation subject > 0
+Detected depth hops < depth
+Detected leaf_access kind == 2
+Detected child_binding return (subject, scope
+Detected ancestor_step scope, r, w, until
+Detected erasure 0, 0, 0, 0, 0, 0, 2
+Detected absorbing_denial holder == 0 ||
+Invalid graph checks passed

@@ -1,0 +1,16 @@
+ALLOW grant=3 at=700 actor=30 scope=42 read=1 write=0
+DENY grant=3 at=700 actor=30 scope=42 read=0 write=1
+DENY grant=3 at=700 actor=31 scope=42 read=1 write=0
+DENY grant=3 at=700 actor=30 scope=43 read=1 write=0
+DENY grant=4 at=700 actor=40 scope=42 read=1 write=0
+ALLOW grant=4 at=700 actor=40 scope=42 read=0 write=1
+DENY grant=5 at=700 actor=50 scope=42 read=1 write=0
+DENY grant=6 at=700 actor=60 scope=42 read=1 write=0
+DENY grant=7 at=700 actor=70 scope=42 read=1 write=0
+DENY grant=8 at=700 actor=80 scope=42 read=1 write=0
+DENY grant=9 at=700 actor=90 scope=43 read=1 write=0
+DENY grant=3 at=701 actor=30 scope=42 read=1 write=0
+ALLOW grant=4 at=701 actor=40 scope=42 read=0 write=1
+DENY grant=4 at=900 actor=40 scope=42 read=0 write=1
+ALLOW grant=1 at=900 actor=10 scope=42 read=1 write=0
+DENY grant=1 at=901 actor=10 scope=42 read=1 write=0

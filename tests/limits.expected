@@ -1,0 +1,7 @@
+DENY grant=2 at=0 actor=2 scope=1 read=0 write=0
+DENY grant=2 at=0 actor=2 scope=1 read=1 write=1
+DENY grant=2 at=0 actor=2 scope=1 read=2 write=0
+ALLOW grant=2 at=18446744073709551614 actor=2 scope=1 read=1 write=0
+DENY grant=2 at=18446744073709551615 actor=2 scope=1 read=1 write=0
+DENY grant=9 at=0 actor=1 scope=1 read=1 write=0
+DENY grant=2 at=18446744073709551614 actor=2 scope=1 read=1 write=0

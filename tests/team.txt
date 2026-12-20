@@ -1,0 +1,30 @@
+# grant id parent issuer holder scope read write expiry depth
+grant 1 0 0 10 42 1 1 1000 2
+grant 2 1 10 20 42 1 0 900 1
+grant 3 2 20 30 42 1 0 800 0
+grant 4 1 10 40 42 0 1 900 0
+# check id now caller scope read write
+check 3 700 30 42 1 0
+check 3 700 30 42 0 1
+check 3 700 31 42 1 0
+check 3 700 30 43 1 0
+check 4 700 40 42 1 0
+check 4 700 40 42 0 1
+# Invalid grants remain untrusted even when the final request looks valid.
+grant 5 2 20 50 42 1 1 800 0
+grant 6 3 30 60 42 1 0 800 0
+grant 7 2 20 70 42 1 0 901 0
+grant 8 2 10 80 42 1 0 800 0
+grant 9 2 20 90 43 1 0 800 0
+check 5 700 50 42 1 0
+check 6 700 60 42 1 0
+check 7 700 70 42 1 0
+check 8 700 80 42 1 0
+check 9 700 90 43 1 0
+revoke 2
+check 3 701 30 42 1 0
+check 4 701 40 42 0 1
+check 4 900 40 42 0 1
+check 1 900 10 42 1 0
+revoke 1
+check 1 901 10 42 1 0
