@@ -1,0 +1,41 @@
+// Replay from a trusted root on each request. The host supplies the current
+// grant's live bit and a single time for the whole chain. Scope includes tenant.
+// Status 0 denies, 1 continues with a child grant, 2 permits one terminal use.
+#[total]
+pub fn step(
+    holder: u64, scope: u64, rd: u64, wr: u64, expiry: u64, depth: u64,
+    live: u64, now: u64, actor: u64, target: u64, kind: u64,
+    subject: u64, r: u64, w: u64, until: u64, hops: u64,
+) -> (u64, u64, u64, u64, u64, u64, u64)
+    ensures { result.6 ≤ 2 }
+    ensures identity { 0 < result.6 → (0 < holder) × (holder ≡ actor) × (0 < scope) × (scope ≡ target) }
+    ensures active { 0 < result.6 → (live ≡ 1) × (now < expiry) }
+    ensures rights { 0 < result.6 → (r ≤ rd) × (w ≤ wr) × (rd ≤ 1) × (wr ≤ 1) }
+    ensures delegate { result.6 ≡ 1 → (kind ≡ 1) × (0 < subject) × (result.0 ≡ subject) × (result.1 ≡ scope) }
+    ensures narrow { result.6 ≡ 1 → (result.2 ≡ r) × (result.3 ≡ w) × (result.2 ≤ rd) × (result.3 ≤ wr) }
+    ensures lifetime { result.6 ≡ 1 → (result.4 ≡ until) × (now < result.4) × (result.4 ≤ expiry) }
+    ensures decrease { result.6 ≡ 1 → (result.5 ≡ hops) × (result.5 < depth) }
+    ensures terminal { result.6 ≡ 2 → (kind ≡ 2) × (subject ≡ 0) × (until ≡ 0) × (hops ≡ 0) }
+    ensures deny { result.6 ≡ 0 → result.0 ≡ 0 }
+    ensures stop { result.6 ≡ 2 → result.0 ≡ 0 }
+    ensures revoked { live ≡ 0 → result.6 ≡ 0 }
+    ensures expired { expiry ≤ now → result.6 ≡ 0 }
+{
+    let reject = (0, 0, 0, 0, 0, 0, 0);
+    if holder == 0 || scope == 0 || actor != holder || target != scope {
+        return reject;
+    }
+    if live != 1 || now >= expiry || rd > 1 || wr > 1 || r > rd || w > wr {
+        return reject;
+    }
+    if r == 0 && w == 0 {
+        return reject;
+    }
+    if kind == 1 && subject > 0 && now < until && until <= expiry && hops < depth {
+        return (subject, scope, r, w, until, hops, 1);
+    }
+    if kind == 2 && subject == 0 && until == 0 && hops == 0 && r != w {
+        return (0, 0, 0, 0, 0, 0, 2);
+    }
+    reject
+}
